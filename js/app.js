@@ -321,7 +321,8 @@ function iniciarEnvioMatricula() {
         const fecha = obtener("fechaNacimiento")?.value || "";
         const celular = obtener("celularEstudiante")?.value.trim() || "";
         const nivel = obtener("matriculaNivel")?.value || "";
-        const grado = obtener("matriculaGrado")?.value || "No corresponde";
+        const gradoSeleccionado = obtener("matriculaGrado")?.value || "";
+        const grado = gradoSeleccionado || "No corresponde";
         const modalidad = obtener("modalidadMatricula")?.value || "";
         const grupo = obtener("grupoMatricula")?.value || "";
         const medioPago = obtener("medioPago")?.value || "";
@@ -331,8 +332,9 @@ function iniciarEnvioMatricula() {
             alert("Completa todos los datos académicos y selecciona un medio de pago.");
             return;
         }
-        if ((nivel === "primaria" || nivel === "secundaria") && !grado) {
+        if ((nivel === "primaria" || nivel === "secundaria") && !gradoSeleccionado) {
             alert("Selecciona el grado del estudiante.");
+            obtener("matriculaGrado")?.focus();
             return;
         }
         if (!comprobante || !comprobante.files.length) {
@@ -381,3 +383,63 @@ Adjuntaré el comprobante en este chat para validar la inscripción.
         }
     });
 }
+
+
+// Decoración automática según el mes. No altera la navegación continua.
+document.addEventListener("DOMContentLoaded", () => {
+    const mes = new Date().getMonth() + 1;
+    const temporadas = {
+        1: { clase: "summer", decoracion: "☀  Verano 2027  ☀" },
+        2: { clase: "carnival", decoracion: "✦  Alegría y aprendizaje  ✦" },
+        3: { clase: "school", decoracion: "✎  Inicio de clases  ✎" },
+        4: { clase: "easter", decoracion: "✿  Tiempo de reflexión  ✿" },
+        5: { clase: "mothers", decoracion: "✿  Feliz mes de mamá  ✿" },
+        6: { clase: "fathers", decoracion: "★  Mes de papá  ★" },
+        7: { clase: "patrias", decoracion: "◆  ¡Felices Fiestas Patrias!  ◆" },
+        8: { clase: "summer", decoracion: "☀  Seguimos aprendiendo  ☀" },
+        9: { clase: "spring", decoracion: "✿  Primavera y juventud  ✿" },
+        10: { clase: "purple", decoracion: "✦  Octubre de tradición  ✦" },
+        11: { clase: "study", decoracion: "✎  Preparándonos para nuevos retos  ✎" },
+        12: { clase: "christmas", decoracion: "✦  Feliz Navidad  ✦" }
+    };
+    const temporada = temporadas[mes] || { clase: "normal", decoracion: "INNOVA" };
+    document.body.dataset.season = temporada.clase;
+    const navbar = document.querySelector(".navbar");
+    if (navbar) navbar.dataset.seasonDecoration = temporada.decoracion;
+});
+
+
+// Inicio explícito del carrusel: asegura reproducción automática cada 5 segundos.
+document.addEventListener("DOMContentLoaded", () => {
+    const carruselElement = document.getElementById("carruselFlyersINNOVA");
+    if (carruselElement && window.bootstrap && window.bootstrap.Carousel) {
+        const carrusel = window.bootstrap.Carousel.getOrCreateInstance(carruselElement, {
+            interval: 5000,
+            ride: "carousel",
+            pause: false,
+            wrap: true,
+            touch: true
+        });
+        carrusel.cycle();
+    }
+
+    // Efecto de nieve solo durante diciembre.
+    if (document.body.dataset.season === "christmas" && !document.getElementById("innova-nieve")) {
+        const capaNieve = document.createElement("div");
+        capaNieve.id = "innova-nieve";
+        capaNieve.setAttribute("aria-hidden", "true");
+        const cantidadCopos = window.matchMedia("(max-width: 600px)").matches ? 24 : 48;
+        for (let i = 0; i < cantidadCopos; i++) {
+            const copo = document.createElement("span");
+            copo.className = "copo";
+            copo.textContent = i % 3 === 0 ? "❄" : "❅";
+            copo.style.left = `${(i * 37) % 100}%`;
+            copo.style.fontSize = `${10 + (i % 5) * 3}px`;
+            copo.style.animationDuration = `${8 + (i % 9)}s`;
+            copo.style.animationDelay = `-${(i % 14)}s`;
+            copo.style.opacity = `${0.45 + (i % 5) * 0.1}`;
+            capaNieve.appendChild(copo);
+        }
+        document.body.appendChild(capaNieve);
+    }
+});
