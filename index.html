@@ -14,13 +14,13 @@
     <link rel="stylesheet" href="bootstrap-5.3.9-dist/css/bootstrap.min.css">
 
     <!-- ESTILOS PROPIOS -->
-  <link rel="stylesheet" href="css/estilos.css">
+   <link rel="stylesheet" href="css/estilos.css">
 </head>
 
 <body>
 
     <!-- MENU DE NAVEGACION -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
 
         <div class="container">
 
@@ -74,6 +74,25 @@
 
     </nav>
 
+    <!-- CARRUSEL PUBLICITARIO HORIZONTAL -->
+    <section id="publicidad" class="carrusel-innova" aria-label="Publicidad de INNOVA">
+        <div id="carruselFlyersINNOVA" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000" data-bs-pause="false" data-bs-touch="true">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carruselFlyersINNOVA" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Flyer 1"></button>
+                <button type="button" data-bs-target="#carruselFlyersINNOVA" data-bs-slide-to="1" aria-label="Flyer 2"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="img/flyer-verano-2027-1.png" alt="Flyer INNOVA Verano 2027: cursos y niveles disponibles">
+                </div>
+                <div class="carousel-item">
+                    <img src="img/flyer-verano-2027-2.png" alt="Flyer INNOVA: modalidades y fechas de inicio">
+                </div>
+                </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carruselFlyersINNOVA" data-bs-slide="prev" aria-label="Publicidad anterior"><span class="carousel-control-prev-icon" aria-hidden="true"></span></button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carruselFlyersINNOVA" data-bs-slide="next" aria-label="Publicidad siguiente"><span class="carousel-control-next-icon" aria-hidden="true"></span></button>
+        </div>
+    </section>
 
     <!-- PORTADA PRINCIPAL -->
     <header id="inicio" class="portada-innova">
@@ -117,40 +136,33 @@
 
 
     <!-- NOSOTROS -->
-    
-<!-- NOSOTROS -->
-<section id="nosotros" class="seccion-innova">
-    <div class="container text-center">
-
-        <h2>INNOVA ACADEMIA PREUNIVERSITARIA</h2>
-
-        <p>
-            Tu camino al éxito académico y profesional empieza en Innova.
-        </p>
-
-        <p>
-            Aquí transformamos el potencial de cada estudiante en resultados
-            concretos. En Innova ofrecemos una formación académica de calidad:
-        </p>
-
-        <div class="text-start mx-auto" style="max-width: 850px;">
-            <p>
-                <strong>• Reforzamiento Escolar (Primaria y Secundaria):</strong>
-                Nivelación, adelanto y asesoría personalizada para fortalecer
-                los aprendizajes.
-            </p>
-
-            <p>
-                <strong>• Preparación Preuniversitaria:</strong>
-                Entrenamiento intensivo, simulacros tipo examen de admisión
-                y dominio de las principales materias.
-            </p>
+<section id="nosotros" class="seccion-innova seccion-nosotros">
+    <div class="container">
+        <div class="encabezado-seccion text-center">
+            <span class="eyebrow-innova">CONÓCENOS</span>
+            <h2 class="titulo-seccion">INNOVA ACADEMIA PREUNIVERSITARIA</h2>
+            <p class="lead mb-0">Tu camino al éxito académico y profesional empieza aquí.</p>
         </div>
-
-        <p>
-            Nuestro compromiso es acompañarte para alcanzar tus metas.
-        </p>
-
+        <div class="nosotros-intro mx-auto">
+            <p>En INNOVA transformamos el potencial de cada estudiante en aprendizajes y resultados concretos. Brindamos una formación académica organizada, cercana y enfocada en el logro de sus metas.</p>
+        </div>
+        <div class="row g-4 mt-2 justify-content-center">
+            <div class="col-md-6">
+                <article class="beneficio-card h-100">
+                    <span class="beneficio-icono" aria-hidden="true">✏️</span>
+                    <h3>Reforzamiento escolar</h3>
+                    <p class="mb-0">Para estudiantes de Primaria y Secundaria. Nivelación, adelanto y acompañamiento para fortalecer sus aprendizajes.</p>
+                </article>
+            </div>
+            <div class="col-md-6">
+                <article class="beneficio-card h-100">
+                    <span class="beneficio-icono" aria-hidden="true">🎓</span>
+                    <h3>Preparación preuniversitaria</h3>
+                    <p class="mb-0">Entrenamiento académico, práctica constante y preparación en las principales materias para afrontar el ingreso a la universidad.</p>
+                </article>
+            </div>
+        </div>
+        <p class="texto-compromiso text-center mt-4 mb-0">Estamos contigo en cada paso de tu crecimiento académico.</p>
     </div>
 </section>
 
@@ -681,13 +693,13 @@
         type="file"
         id="comprobantePago"
         class="form-control"
-        accept=".jpg,.jpeg,.png,.webp,application/pdf"
+        accept=".jpg,.jpeg,.png,.webp,.pdf"
         required
     >
 
     <small class="text-muted">
         Puedes seleccionar una imagen o un archivo PDF.
-        Después de abrir WhatsApp, adjunta allí el archivo seleccionado para completar el envío.
+        Recuerda enviarlo también por WhatsApp.
     </small>
 
     <p id="nombreComprobante" class="mt-2 mb-0 text-success"></p>
@@ -719,36 +731,27 @@
 
 
     <!-- CONTACTO -->
-    <section id="contacto" class="seccion-innova">
-
-        <div class="container text-center">
-
-            <h2>Contáctanos</h2>
-
-            <p>
-                Estamos listos para atenderte.
-            </p>
-
-            <p>
-                Cajamarca - Perú
-            </p>
-
-            <p>
-                ¡Capital del carnaval peruano!
-            </p>
-
-            <p>
-                <strong>Teléfonos:</strong>
-                960830472 / 950683974
-            </p>
-
+    <section id="contacto" class="seccion-innova seccion-contacto">
+        <div class="container">
+            <div class="encabezado-seccion text-center">
+                <span class="eyebrow-innova">ESTAMOS PARA AYUDARTE</span>
+                <h2 class="titulo-seccion">Contáctanos</h2>
+                <p class="lead">Resolvemos tus consultas sobre nuestros programas y matrículas.</p>
+            </div>
+            <div class="contacto-panel mx-auto text-center">
+                <p class="contacto-ubicacion"><strong>Ubicación</strong><br>Cajamarca - Perú</p>
+                <p class="contacto-telefonos"><strong>Comunícate con nosotros</strong><br>
+                    <a href="tel:960830472">960 830 472</a>
+                    <span aria-hidden="true"> · </span>
+                    <a href="tel:950683974">950 683 974</a>
+                </p>
+                <a class="btn btn-innova btn-lg mt-2" href="https://wa.me/51960830472" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+            </div>
         </div>
-
     </section>
 
-
     <!-- PIE DE PAGINA -->
-    <footer class="text-center py-4">
+    <footer class="pie-innova text-center py-4">
 
         <p class="mb-0">
             © 2027 INNOVA Academia Preuniversitaria.
