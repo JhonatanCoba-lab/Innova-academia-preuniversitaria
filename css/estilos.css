@@ -236,3 +236,21 @@
     }
 
 }
+
+/* CORRECCIÓN DEL DESPLAZAMIENTO DE LA PÁGINA */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+html,
+body {
+    min-height: 100%;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+
+section[id],
+header[id] {
+    scroll-margin-top: 100px;
+}
