@@ -1,288 +1,290 @@
-
-/* COLORES INSTITUCIONALES */
-
+/* =========================================================
+   INNOVA ACADEMIA PREUNIVERSITARIA | Diseño institucional
+   ========================================================= */
 :root {
     --verde-innova: #168B51;
     --verde-oscuro: #105C3A;
     --azul-innova: #1769D2;
     --amarillo-innova: #F5C542;
+    --texto: #26352d;
+    --texto-suave: #607067;
+    --fondo-suave: #f4f8f5;
+    --borde: #dce9e0;
+    --altura-menu: 104px;
+    --sombra-suave: 0 10px 28px rgba(20, 65, 42, .08);
 }
 
-/* LOGOTIPO DEL MENU */
-
-.logo-navbar {
-    width: 115px;
-    height: 85px;
-    object-fit: contain;
-}
-
-/* MENU DE NAVEGACION */
-
-.navbar {
-    padding: 8px 0;
-}
-
-.navbar .nav-link {
-    color: var(--verde-oscuro);
-    font-weight: 600;
-    margin-left: 12px;
-    transition: 0.3s;
-}
-
-.navbar .nav-link:hover {
-    color: var(--verde-innova);
-}
-
-/* PORTADA PRINCIPAL */
-
-.portada-innova {
-    background: linear-gradient(
-        135deg,
-        #E8F6ED,
-        #FFFFFF,
-        #E5F0FF
-    );
-
-    padding: 90px 20px;
-}
-
-/* ETIQUETA VERANO */
-
-.etiqueta-verano {
-    display: inline-block;
-    background: var(--amarillo-innova);
-    color: #222222;
-    padding: 9px 24px;
-    border-radius: 30px;
-    font-weight: bold;
-    margin-bottom: 25px;
-}
-
-/* TITULOS */
-
-.titulo-portada {
-    color: var(--verde-oscuro);
-    font-size: clamp(30px, 5vw, 52px);
-    font-weight: 800;
-    margin-bottom: 20px;
-}
-
-.subtitulo-portada {
-    font-size: 24px;
-    color: #333333;
-}
-
-.descripcion-portada {
-    font-size: 18px;
-    color: #555555;
-    margin-bottom: 30px;
-}
-
-/* BOTON PRINCIPAL */
-
-.btn-innova {
-    background: var(--verde-innova);
-    color: white;
-    font-weight: bold;
-    padding: 14px 30px;
-    border-radius: 10px;
-    transition: 0.3s;
-}
-
-.btn-innova:hover {
-    background: var(--verde-oscuro);
-    color: white;
-    transform: translateY(-3px);
-}
-
-/* MODALIDAD */
-
-.modalidad {
-    color: #333333;
-    line-height: 1.8;
-}
-
-/* SECCIONES */
-
-.seccion-innova {
-    padding: 65px 20px;
-}
-
-.seccion-innova h2 {
-    color: var(--verde-oscuro);
-    font-weight: bold;
-    margin-bottom: 18px;
-}
-
-/* ADAPTACION PARA CELULARES */
-
-@media (max-width: 768px) {
-
-    .portada-innova {
-        padding: 60px 15px;
-    }
-
-    .subtitulo-portada {
-        font-size: 19px;
-    }
-
-    .logo-navbar {
-        width: 95px;
-        height: 70px;
-    }
-
-}
-
-/* ==================================
-   OFERTA ACADEMICA INNOVA
-================================== */
-
-.oferta-academica {
-    padding: 75px 15px;
-    background: #f4f8f5;
-}
-
-.titulo-seccion {
-    color: var(--verde-oscuro);
-    font-size: 35px;
-    font-weight: 800;
-    margin-top: 15px;
-}
-
-.tarjeta-academica {
-    border: none;
-    border-radius: 18px;
-    overflow: hidden;
-}
-
-.tarjeta-academica .card-body {
-    background: #ffffff;
-}
-
-.form-label {
-    color: var(--verde-oscuro);
-    font-size: 17px;
-}
-
-.form-select {
-    border: 1px solid #cbded2;
-    border-radius: 9px;
-    padding: 12px;
-}
-
-.form-select:focus {
-    border-color: var(--verde-innova);
-    box-shadow: 0 0 0 0.2rem rgba(22,139,81,0.15);
-}
-
-.mensaje-inicial {
-    background: #eaf5ee;
-    border-radius: 12px;
-    color: #315d45;
-}
-
-.resultado-cursos {
-    background: #f5faf6;
-    padding: 22px;
-    border-radius: 14px;
-}
-
-.resultado-cursos h4 {
-    color: var(--verde-oscuro);
-    font-weight: bold;
-}
-
-.curso-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: white;
-    border: 1px solid #dcebe1;
-    border-radius: 10px;
-    padding: 14px;
-    height: 100%;
-    font-weight: 600;
-    color: #344b3b;
-    transition: 0.3s;
-}
-
-.curso-item:hover {
-    border-color: var(--verde-innova);
-    transform: translateY(-3px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-}
-
-.icono-curso {
-    color: white;
-    background: var(--verde-innova);
-    border-radius: 50%;
-    width: 27px;
-    height: 27px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    font-weight: bold;
-}
-
-@media (max-width: 768px) {
-
-    .titulo-seccion {
-        font-size: 27px;
-    }
-
-    .oferta-academica {
-        padding: 50px 12px;
-    }
-
-}
-
-/* CORRECCIÓN DEL DESPLAZAMIENTO DE LA PÁGINA */
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 100px;
-}
-
-html,
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--altura-menu) + 18px); }
 body {
-    min-height: 100%;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-}
-
-section[id],
-header[id] {
-    scroll-margin-top: 100px;
-}
-
-
-/* NAVEGACIÓN Y ANCLAS */
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 90px;
-}
-
-body {
+    min-width: 320px;
+    padding-top: var(--altura-menu);
+    margin: 0;
+    color: var(--texto);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.65;
     overflow-x: hidden;
 }
+img { max-width: 100%; }
+section[id], header[id] { scroll-margin-top: calc(var(--altura-menu) + 18px); }
 
-section[id],
-header[id] {
-    scroll-margin-top: 90px;
-}
-
+/* Menú fijo */
 .navbar {
-    z-index: 1030;
+    position: fixed !important;
+    inset: 0 0 auto 0;
+    z-index: 1100;
+    min-height: var(--altura-menu);
+    padding: 8px 0;
+    background: rgba(255,255,255,.98) !important;
+    border-bottom: 1px solid rgba(16,92,58,.08);
+    box-shadow: 0 4px 18px rgba(15, 50, 32, .09) !important;
+    isolation: isolate;
+}
+.navbar .container { min-height: 82px; }
+.logo-navbar { display: block; width: 118px; height: 82px; object-fit: contain; }
+.navbar .navbar-nav { gap: 7px; }
+.navbar .nav-link {
+    position: relative;
+    padding: 12px 13px !important;
+    color: var(--verde-oscuro) !important;
+    font-size: 1rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: color .2s ease;
+}
+.navbar .nav-link::after {
+    position: absolute;
+    right: 13px;
+    bottom: 5px;
+    left: 13px;
+    height: 3px;
+    content: "";
+    background: var(--amarillo-innova);
+    border-radius: 5px;
+    transform: scaleX(0);
+    transition: transform .2s ease;
+}
+.navbar .nav-link:hover, .navbar .nav-link:focus { color: var(--verde-innova) !important; }
+.navbar .nav-link:hover::after, .navbar .nav-link:focus::after { transform: scaleX(1); }
+.navbar-toggler { border-color: var(--borde); }
+.navbar-toggler:focus { box-shadow: 0 0 0 .2rem rgba(22,139,81,.16); }
+
+/* Decoración de temporada: banda superior no interactiva */
+.navbar::before {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 7px;
+    content: "";
+    background: var(--verde-innova);
+    pointer-events: none;
+}
+body[data-season="christmas"] .navbar::before {
+    background: repeating-linear-gradient(90deg, #176b43 0 34px, #b52b38 34px 42px, #f5c542 42px 48px);
+}
+body[data-season="christmas"] .navbar::after {
+    position: absolute;
+    top: 8px;
+    right: 5%;
+    left: 5%;
+    height: 17px;
+    content: "✦   ❄   ✧   ❄   ✦   ❄   ✧   ❄   ✦   ❄   ✧";
+    color: #b52b38;
+    font-size: 12px;
+    letter-spacing: clamp(5px, 2vw, 18px);
+    text-align: center;
+    pointer-events: none;
+}
+body[data-season="patrias"] .navbar::before { background: linear-gradient(90deg,#c62828 0 50%,#fff 50%); }
+body[data-season="spring"] .navbar::before { background: linear-gradient(90deg,#72a85b,#f5c542,#72a85b); }
+body[data-season="summer"] .navbar::before { background: linear-gradient(90deg,#f5c542,#f9df83,#f5c542); }
+
+/* Carrusel: exclusivamente imágenes de flyers */
+.carrusel-innova {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: linear-gradient(110deg,#edf8f1 0%,#fff 50%,#edf3ff 100%);
+    border-bottom: 1px solid var(--borde);
+}
+.carrusel-innova .carousel-item {
+    height: clamp(300px, 42vw, 540px);
+    padding: 18px 76px 42px;
+    text-align: center;
+}
+.carrusel-innova .carousel-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 12px;
+}
+.carrusel-innova .carousel-indicators { margin-bottom: 9px; }
+.carrusel-innova .carousel-indicators [data-bs-target] {
+    width: 34px;
+    height: 5px;
+    border: 0;
+    border-radius: 6px;
+    background-color: var(--verde-oscuro);
+}
+.carrusel-innova .carousel-control-prev, .carrusel-innova .carousel-control-next { width: 66px; opacity: .9; }
+.carrusel-innova .carousel-control-prev-icon, .carrusel-innova .carousel-control-next-icon {
+    padding: 19px;
+    border-radius: 50%;
+    background-color: rgba(16,92,58,.82);
+    background-size: 52%;
 }
 
+/* Portada */
+.portada-innova {
+    padding: clamp(58px, 7vw, 92px) 20px;
+    text-align: center;
+    background: linear-gradient(135deg,#e9f7ee 0%,#fff 52%,#eaf2ff 100%);
+}
+.etiqueta-verano {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 8px 23px;
+    color: #273322;
+    background: var(--amarillo-innova);
+    border-radius: 30px;
+    font-size: .9rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+}
+.titulo-portada {
+    max-width: 1000px;
+    margin: 0 auto 18px;
+    color: var(--verde-oscuro);
+    font-size: clamp(2rem, 5vw, 3.45rem);
+    font-weight: 850;
+    line-height: 1.12;
+}
+.subtitulo-portada { margin: 0 auto 10px; color: #34483c; font-size: clamp(1.15rem,2.2vw,1.55rem); }
+.descripcion-portada { max-width: 850px; margin: 0 auto 25px; color: var(--texto-suave); font-size: 1.08rem; }
+.btn-innova {
+    padding: 12px 27px;
+    color: #fff;
+    background: var(--verde-innova);
+    border: 2px solid var(--verde-innova);
+    border-radius: 10px;
+    font-weight: 750;
+    transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.btn-innova:hover, .btn-innova:focus {
+    color: #fff;
+    background: var(--verde-oscuro);
+    border-color: var(--verde-oscuro);
+    box-shadow: 0 7px 18px rgba(16,92,58,.18);
+    transform: translateY(-2px);
+}
+.modalidad { margin: 0; color: #34483c; line-height: 1.9; }
+
+/* Secciones y títulos */
+.seccion-innova { padding: clamp(54px,6vw,82px) 18px; }
+.seccion-nosotros { background: #fff; }
+.oferta-academica { padding: clamp(54px,6vw,82px) 16px; background: var(--fondo-suave); }
+.seccion-contacto { background: linear-gradient(135deg,#f3faf5,#f2f6ff); }
+.encabezado-seccion { max-width: 850px; margin: 0 auto 28px; }
+.eyebrow-innova { display: inline-block; margin-bottom: 9px; color: var(--verde-innova); font-size: .78rem; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+.titulo-seccion, .seccion-innova h2 {
+    margin: 0 0 14px;
+    color: var(--verde-oscuro);
+    font-size: clamp(1.7rem,3.5vw,2.35rem);
+    font-weight: 850;
+    line-height: 1.2;
+}
+.encabezado-seccion .lead { color: var(--texto-suave); font-size: 1.08rem; }
+.nosotros-intro { max-width: 850px; margin-top: 25px; text-align: center; }
+.nosotros-intro p { margin: 0; color: #4b5c52; font-size: 1.08rem; }
+.beneficio-card {
+    height: 100%;
+    padding: 27px;
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: 17px;
+    box-shadow: var(--sombra-suave);
+}
+.beneficio-icono { display: inline-flex; width: 48px; height: 48px; align-items: center; justify-content: center; margin-bottom: 15px; background: #eaf6ee; border-radius: 14px; font-size: 1.5rem; }
+.beneficio-card h3 { margin-bottom: 9px; color: var(--verde-oscuro); font-size: 1.2rem; font-weight: 800; }
+.beneficio-card p { color: var(--texto-suave); }
+.texto-compromiso { color: var(--verde-oscuro); font-weight: 700; }
+
+/* Oferta académica, precios y cursos */
+.tarjeta-academica { overflow: hidden; border: 1px solid var(--borde); border-radius: 18px; box-shadow: var(--sombra-suave) !important; }
+.tarjeta-academica .card-body { padding: clamp(20px,3vw,34px) !important; }
+.form-label { color: var(--verde-oscuro); font-size: 1rem; font-weight: 700; }
+.form-control, .form-select { min-height: 47px; border: 1px solid #cbded2; border-radius: 9px; }
+.form-control:focus, .form-select:focus { border-color: var(--verde-innova); box-shadow: 0 0 0 .2rem rgba(22,139,81,.14); }
+.mensaje-inicial { color: #315d45; background: #eaf5ee; border: 1px solid var(--borde); border-radius: 13px; }
+.resultado-cursos { margin-top: 20px; padding: 22px; background: #f5faf6; border: 1px solid var(--borde); border-radius: 14px; }
+.resultado-cursos h3 { color: var(--verde-oscuro); font-weight: 800; }
+.titulo-area { margin: 18px 0 12px; color: var(--verde-oscuro); font-size: 1.12rem; font-weight: 800; }
+.curso-item { display: flex; height: 100%; align-items: center; gap: 11px; padding: 13px 14px; color: #344b3b; background: #fff; border: 1px solid #dcebe1; border-radius: 10px; font-weight: 650; }
+.icono-curso { display: inline-flex; width: 26px; height: 26px; flex: 0 0 26px; align-items: center; justify-content: center; color: #fff; background: var(--verde-innova); border-radius: 50%; font-weight: 800; }
+#preciosAcademicos .card { border-radius: 13px; }
+#preciosAcademicos h3 { color: var(--verde-innova) !important; }
+#totalMatricula { color: var(--verde-oscuro) !important; }
+#detalleCuotas { line-height: 1.5; }
+
+/* Matrícula y pagos */
+#formularioMatricula h5 { color: var(--verde-oscuro); font-weight: 800; }
+#formularioMatricula hr { margin: 28px 0; border-color: var(--borde); }
+#datosYape, #datosBCP { background: #f7fbf8; border-color: var(--borde) !important; border-radius: 12px !important; }
+#comprobantePago { padding: 10px; }
+#nombreComprobante { overflow-wrap: anywhere; }
+
+/* Contacto y pie */
+.contacto-panel { max-width: 650px; padding: clamp(24px,4vw,38px); background: #fff; border: 1px solid var(--borde); border-radius: 18px; box-shadow: var(--sombra-suave); }
+.contacto-panel p { margin-bottom: 20px; }
+.contacto-panel strong { color: var(--verde-oscuro); }
+.contacto-panel a:not(.btn) { color: var(--verde-innova); font-weight: 750; text-decoration: none; }
+.contacto-panel a:not(.btn):hover { text-decoration: underline; }
+.pie-innova { padding: 22px 15px; color: #eaf5ee; background: #104b32; font-size: .92rem; }
+.pie-innova p { margin: 0; }
+
+/* Nieve: siempre detrás del menú, no bloquea clics ni lectura */
+#innova-nieve { position: fixed; inset: 0; z-index: 1050; overflow: hidden; pointer-events: none; }
+#innova-nieve .copo {
+    position: absolute; top: -8vh; color: #a9d8f1;
+    text-shadow: 0 0 5px rgba(255,255,255,.95), 0 0 12px rgba(115,174,214,.55);
+    user-select: none; animation-name: innova-caida-nieve; animation-timing-function: linear; animation-iteration-count: infinite;
+}
+@keyframes innova-caida-nieve {
+    0% { transform: translate3d(0,-8vh,0) rotate(0deg); }
+    50% { transform: translate3d(30px,52vh,0) rotate(180deg); }
+    100% { transform: translate3d(-18px,112vh,0) rotate(360deg); }
+}
+
+/* Responsive */
 @media (max-width: 991.98px) {
-    html {
-        scroll-padding-top: 75px;
-    }
-
-    section[id],
-    header[id] {
-        scroll-margin-top: 75px;
-    }
+    :root { --altura-menu: 88px; }
+    .navbar .container { min-height: 70px; }
+    .logo-navbar { width: 98px; height: 68px; }
+    .navbar-collapse { padding: 8px 0 14px; background: #fff; }
+    .navbar .navbar-nav { gap: 0; align-items: stretch !important; }
+    .navbar .nav-link { padding: 10px 8px !important; }
+    .navbar .nav-link::after { display: none; }
+    .carrusel-innova .carousel-item { height: clamp(270px,48vw,430px); padding: 14px 52px 38px; }
 }
-
+@media (max-width: 575.98px) {
+    :root { --altura-menu: 78px; }
+    .navbar { padding: 4px 0; }
+    .navbar .container { min-height: 66px; }
+    .logo-navbar { width: 88px; height: 62px; }
+    .navbar::after { font-size: 9px; letter-spacing: 4px; }
+    .carrusel-innova .carousel-item { height: 270px; padding: 12px 36px 34px; }
+    .carrusel-innova .carousel-control-prev, .carrusel-innova .carousel-control-next { width: 38px; }
+    .portada-innova { padding: 48px 15px; }
+    .seccion-innova, .oferta-academica { padding: 48px 12px; }
+    .beneficio-card { padding: 21px; }
+    .resultado-cursos { padding: 16px; }
+    .contacto-panel { padding: 23px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
