@@ -1,0 +1,755 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="INNOVA Academia Preuniversitaria. Preparación académica para primaria, secundaria y nivel preuniversitario en Cajamarca y a nivel nacional.">
+
+    <title>INNOVA | Academia Preuniversitaria</title>
+
+    <!-- BOOTSTRAP -->
+    <link rel="stylesheet" href="bootstrap-5.3.9-dist/css/bootstrap.min.css">
+
+    <!-- ESTILOS PROPIOS -->
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <!-- MENU DE NAVEGACION -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+
+        <div class="container">
+
+            <a class="navbar-brand" href="#inicio">
+                <img src="img/logo-innova.png"
+                     alt="Logo de INNOVA Academia Preuniversitaria"
+                     class="logo-navbar">
+            </a>
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#menuINNOVA"
+                    aria-controls="menuINNOVA"
+                    aria-expanded="false"
+                    aria-label="Abrir menú">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="menuINNOVA">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#inicio">Inicio</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#nosotros">Nosotros</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#niveles">Oferta académica</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#matriculas">Matrículas</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contacto">Contacto</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- PORTADA PRINCIPAL -->
+    <header id="inicio" class="portada-innova">
+
+        <div class="container text-center">
+
+            <span class="etiqueta-verano">
+                VERANO 2027
+            </span>
+
+            <h1 class="titulo-portada">
+                ¡CONSTRUYE TU FUTURO CON INNOVA!
+            </h1>
+
+            <p class="subtitulo-portada">
+                Tu futuro comienza con una buena preparación académica.
+            </p>
+
+            <p class="descripcion-portada">
+                Formación académica para estudiantes de
+                primaria, secundaria y nivel preuniversitario.
+            </p>
+
+            <a href="#niveles" class="btn btn-innova btn-lg">
+                Conoce nuestros programas
+            </a>
+
+            <div class="mt-4">
+
+                <p class="modalidad">
+                    <strong>Presencial:</strong> Cajamarca
+                    <br>
+                    <strong>Virtual:</strong> A nivel nacional
+                </p>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- NOSOTROS -->
+    <section id="nosotros" class="seccion-innova">
+
+        <div class="container text-center">
+
+            <h2>INNOVA ACADEMIA PREUNIVERSITARIA</h2>
+
+            <p>
+                Tu camino al éxito académico y profesional empieza en Innova.
+                <p>
+        
+                </p>
+Aquí transformamos el potencial de cada estudiante en resultados concretos, en Innova ofrecemos una formación continua y adaptada a cada nivel educativo:
+<p>
+
+</p>
+• Reforzamiento Escolar (Primaria y Secundaria): Nivelación, adelanto y asesoría personalizada para consolidar bases sólidas y destacar en el colegio.
+<p>
+• Preparación Preuniversitaria: Entrenamiento intensivo, simulacros tipo examen de admisión y dominio de temas clave para alcanzar tu vacante universitaria.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- OFERTA ACADEMICA -->
+    <section id="niveles" class="oferta-academica">
+
+        <div class="container">
+
+            <div class="text-center mb-5">
+
+                <span class="etiqueta-verano">
+                    VERANO 2027
+                </span>
+
+                <h2 class="titulo-seccion">
+                    NUESTRA OFERTA ACADÉMICA
+                </h2>
+
+                <p class="lead">
+                    Selecciona tu nivel y descubre nuestros cursos.
+                </p>
+
+            </div>
+
+            <div class="row justify-content-center">
+
+                <div class="col-lg-8">
+
+                    <div class="card tarjeta-academica shadow">
+
+                        <div class="card-body p-4">
+
+                            <!-- NIVEL -->
+                            <div class="mb-4">
+
+                                <label for="nivelSelect"
+                                       class="form-label fw-bold">
+
+                                    1. Selecciona tu nivel académico
+
+                                </label>
+
+                                <select id="nivelSelect"
+                                        class="form-select form-select-lg">
+
+                                    <option value="" selected>
+                                        Selecciona un nivel
+                                    </option>
+
+                                    <option value="primaria">
+                                        Primaria
+                                    </option>
+
+                                    <option value="secundaria">
+                                        Secundaria
+                                    </option>
+
+                                    <option value="preuniversitario">
+                                        Preuniversitario
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- GRADO -->
+                            <div class="mb-4">
+
+                                <label for="gradoSelect"
+                                       class="form-label fw-bold">
+
+                                    2. Selecciona tu grado
+
+                                </label>
+
+                                <select id="gradoSelect"
+                                        class="form-select form-select-lg"
+                                        disabled>
+
+                                    <option value="">
+                                        Primero selecciona tu nivel
+                                    </option>
+
+                                </select>
+
+                                <small class="text-muted">
+                                    El grado permitirá organizar las aulas
+                                    y los grupos de estudio.
+                                </small>
+
+                            </div>
+
+<!-- INFORMACIÓN DE PRECIOS -->
+<div id="preciosAcademicos" class="mt-4 d-none">
+
+    <h4 class="fw-bold text-center mb-3">
+        Costos de apertura 2027
+    </h4>
+
+    <div class="row g-3">
+
+        <!-- MATRÍCULA -->
+        <div class="col-md-6">
+            <div class="card h-100 border-success">
+                <div class="card-body text-center">
+                    <h5 class="fw-bold">Matrícula</h5>
+                    <p class="text-muted mb-1">Pago único</p>
+                    <h3 id="precioMatricula" class="text-success fw-bold">
+                        S/ 0
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- CICLO -->
+        <div class="col-md-6">
+            <div class="card h-100 border-success">
+                <div class="card-body text-center">
+                    <h5 class="fw-bold">Costo del ciclo</h5>
+                    <h3 id="precioCiclo" class="text-success fw-bold">
+                        S/ 0
+                    </h3>
+                    <p class="text-muted mb-0">
+                       En 1 o 2 cuotas
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    
+<!-- MODALIDAD DE PAGO DEL CICLO -->
+<div class="mt-4">
+
+    <label for="modalidadPagoCiclo" class="form-label fw-bold">
+        ¿Cómo deseas pagar tu ciclo?
+    </label>
+
+    <select class="form-select form-select-lg"
+            id="modalidadPagoCiclo"
+            required>
+        <option value="una">
+            Un solo pago
+        </option>
+
+        <option value="dos">
+            Dos cuotas
+        </option>
+
+    </select>
+
+    <div class="mt-3 p-3 rounded bg-light">
+        <p class="mb-1">
+            <strong>Total de matrícula + ciclo:</strong>
+        </p>
+
+        <h3 id="totalMatricula" class="fw-bold text-success">
+            S/ 0
+        </h3>
+
+        <p id="detalleCuotas" class="mb-0 text-muted">
+        </p>
+    </div>
+
+</div>
+
+
+    <div class="text-center mt-4">
+        <button type="button"
+                id="btnMatricularme"
+                class="btn btn-success btn-lg">
+            Matricularme
+        </button>
+    </div>
+
+</div>
+
+
+                            <!-- RESULTADOS -->
+                            <div id="cursosContainer"
+                                 class="mt-4"
+                                 aria-live="polite">
+
+                                <div class="mensaje-inicial text-center p-4">
+
+                                    <h5>¡Bienvenido a INNOVA!</h5>
+
+                                    <p class="mb-0">
+                                        Selecciona tu nivel académico
+                                        para conocer nuestros cursos.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MATRICULAS -->
+    <section id="matriculas" class="seccion-innova">
+
+        <div class="container">
+
+            <div class="text-center mb-5">
+
+                <span class="etiqueta-verano">
+                    VERANO 2027
+                </span>
+
+                <h2 class="titulo-seccion">
+                    INSCRIPCIONES INNOVA
+                </h2>
+
+                <p class="lead">
+                    ¡Da el primer paso hacia tu futuro!
+                </p>
+
+            </div>
+
+            <div class="row justify-content-center">
+
+                <div class="col-lg-8">
+
+                    <div class="card shadow tarjeta-academica">
+
+                        <div class="card-body p-4">
+
+                            <h4 class="text-center mb-4">
+                                Ficha de inscripción
+                            </h4>
+
+                            <form id="formularioMatricula">
+
+                                <!-- DATOS DEL ESTUDIANTE -->
+                                <h5 class="mb-3">
+                                    Datos del estudiante
+                                </h5>
+
+                                <div class="mb-3">
+
+                                    <label for="nombreEstudiante"
+                                           class="form-label">
+
+                                        Nombres y apellidos
+
+                                    </label>
+
+                                    <input type="text"
+                                           id="nombreEstudiante"
+                                           name="nombreEstudiante"
+                                           class="form-control"
+                                           placeholder="Ingrese nombres completos"
+                                           autocomplete="name"
+                                           required>
+
+                                </div>
+
+
+                                <div class="row">
+
+                                    <div class="col-md-6 mb-3">
+
+                                        <label for="dniEstudiante"
+                                               class="form-label">
+                                            DNI
+                                        </label>
+
+                                        <input type="text"
+                                               id="dniEstudiante"
+                                               name="dni"
+                                               class="form-control"
+                                               maxlength="8"
+                                               minlength="8"
+                                               inputmode="numeric"
+                                               pattern="[0-9]{8}"
+                                               placeholder="Ingrese DNI"
+                                               required>
+
+                                    </div>
+
+
+                                    <div class="col-md-6 mb-3">
+
+                                        <label for="fechaNacimiento"
+                                               class="form-label">
+
+                                            Fecha de nacimiento
+
+                                        </label>
+
+                                        <input type="date"
+                                               id="fechaNacimiento"
+                                               name="fechaNacimiento"
+                                               class="form-control"
+                                               required>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="mb-4">
+
+                                    <label for="celularEstudiante"
+                                           class="form-label">
+
+                                        Celular de contacto
+
+                                    </label>
+
+                                    <input type="tel"
+                                           id="celularEstudiante"
+                                           name="celular"
+                                           class="form-control"
+                                           placeholder="Número de celular"
+                                           autocomplete="tel"
+                                           inputmode="tel"
+                                           required>
+
+                                </div>
+
+
+                                <hr>
+
+
+                                <!-- INFORMACION ACADEMICA -->
+                                <h5 class="mb-3">
+                                    Información académica
+                                </h5>
+
+
+                                <!-- NIVEL -->
+                                <div class="mb-3">
+
+                                    <label for="matriculaNivel"
+                                           class="form-label">
+
+                                        Nivel académico
+
+                                    </label>
+
+                                    <select id="matriculaNivel"
+                                            name="nivel"
+                                            class="form-select"
+                                            required>
+
+                                        <option value="" selected>
+                                            Seleccione un nivel
+                                        </option>
+
+                                        <option value="primaria">
+                                            Primaria
+                                        </option>
+
+                                        <option value="secundaria">
+                                            Secundaria
+                                        </option>
+
+                                        <option value="preuniversitario">
+                                            Preuniversitario
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <!-- GRADO -->
+                                <div class="mb-3"
+                                     id="contenedorGrado"
+                                     style="display: none;">
+
+                                    <label for="matriculaGrado"
+                                           class="form-label">
+
+                                        Grado
+
+                                    </label>
+
+                                    <select id="matriculaGrado"
+                                            name="grado"
+                                            class="form-select">
+
+                                        <option value="">
+                                            Seleccione su grado
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <!-- MODALIDAD -->
+                                <div class="mb-3">
+
+                                    <label for="modalidadMatricula"
+                                           class="form-label">
+
+                                        Modalidad
+
+                                    </label>
+
+                                    <select id="modalidadMatricula"
+                                            name="modalidad"
+                                            class="form-select"
+                                            required>
+
+                                        <option value="" selected>
+                                            Seleccione modalidad
+                                        </option>
+
+                                        <option value="Presencial - Cajamarca">
+                                            Presencial - Cajamarca
+                                        </option>
+
+                                        <option value="Virtual - Nacional">
+                                            Virtual - Nacional
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <!-- GRUPO -->
+                                <div class="mb-4">
+
+                                    <label for="grupoMatricula"
+                                           class="form-label">
+
+                                        Grupo de inicio
+
+                                    </label>
+
+                                    <select id="grupoMatricula"
+                                            name="grupo"
+                                            class="form-select"
+                                            required>
+
+                                        <option value="" selected>
+                                            Seleccione grupo
+                                        </option>
+
+                                        <option value="Primer grupo - 4 de enero de 2027">
+                                            Primer grupo - 4 de enero de 2027
+                                        </option>
+
+                                        <option value="Segundo grupo - 11 de enero de 2027">
+                                            Segundo grupo - 11 de enero de 2027
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+<!-- MEDIOS DE PAGO -->
+<div class="mt-4 mb-4">
+
+    <h5 class="mb-3">Medio de pago</h5>
+
+    <label for="medioPago" class="form-label fw-bold">
+        ¿Cómo deseas realizar tu pago?
+    </label>
+
+    <select id="medioPago" name="medioPago"
+            class="form-select form-select-lg" required>
+
+        <option value="">Selecciona un medio de pago</option>
+        <option value="Yape">Yape</option>
+        <option value="Transferencia BCP">Transferencia BCP</option>
+
+    </select>
+
+    <!-- INFORMACIÓN DE YAPE -->
+    <div id="datosYape" class="mt-3 p-3 rounded border"
+         style="display: none;">
+
+        <h5>Pago por Yape</h5>
+        <p class="mb-1"><strong>Titular:</strong> Franklin Coba</p>
+        <p class="mb-1"><strong>Número:</strong> 960830472</p>
+        <p class="mb-0">
+            Realiza el pago y conserva tu comprobante.
+        </p>
+
+    </div>
+
+    <!-- INFORMACIÓN DE BCP -->
+    <div id="datosBCP" class="mt-3 p-3 rounded border"
+         style="display: none;">
+
+        <h5>Transferencia BCP</h5>
+        <p class="mb-1">
+            <strong>Titular:</strong> Franklin Jhonatan Coba Salazar
+        </p>
+        <p class="mb-1">
+            <strong>Cuenta en soles:</strong> 24592972044080
+        </p>
+        <p class="mb-1">
+            <strong>CCI:</strong> 00224519297204408098
+        </p>
+        <p class="mb-0">
+            Realiza la transferencia y conserva tu comprobante.
+        </p>
+
+    </div>
+
+<!-- CONSTANCIA DE PAGO -->
+<div class="mt-4 p-3 rounded border">
+
+    <label for="comprobantePago" class="form-label fw-bold">
+        Adjunta tu comprobante de pago
+    </label>
+
+    <input
+        type="file"
+        id="comprobantePago"
+        class="form-control"
+        accept="image/*,.pdf"
+    >
+
+    <small class="text-muted">
+        Puedes seleccionar una imagen o un archivo PDF.
+        Recuerda enviarlo también por WhatsApp.
+    </small>
+
+    <p id="nombreComprobante" class="mt-2 mb-0 text-success"></p>
+
+</div>
+</div>
+
+
+                                <button type="submit"
+                                        class="btn btn-innova btn-lg w-100">
+
+                                    Enviar inscripción
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="seccion-innova">
+
+        <div class="container text-center">
+
+            <h2>Contáctanos</h2>
+
+            <p>
+                Estamos listos para atenderte.
+            </p>
+
+            <p>
+                Cajamarca - Perú
+            </p>
+
+            <p>
+                ¡Capital del carnaval peruano!
+            </p>
+
+            <p>
+                <strong>Teléfonos:</strong>
+                960830472 / 950683974
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- PIE DE PAGINA -->
+    <footer class="text-center py-4">
+
+        <p class="mb-0">
+            © 2027 INNOVA Academia Preuniversitaria.
+            Todos los derechos reservados.
+        </p>
+
+    </footer>
+
+
+    <!-- BOOTSTRAP -->
+    <script src="bootstrap-5.3.9-dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JAVASCRIPT DE INNOVA -->
+    <script src="js/app.js"></script>
+
+</body>
+</html>

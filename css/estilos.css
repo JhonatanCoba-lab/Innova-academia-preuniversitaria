@@ -1,0 +1,238 @@
+
+/* COLORES INSTITUCIONALES */
+
+:root {
+    --verde-innova: #168B51;
+    --verde-oscuro: #105C3A;
+    --azul-innova: #1769D2;
+    --amarillo-innova: #F5C542;
+}
+
+/* LOGOTIPO DEL MENU */
+
+.logo-navbar {
+    width: 115px;
+    height: 85px;
+    object-fit: contain;
+}
+
+/* MENU DE NAVEGACION */
+
+.navbar {
+    padding: 8px 0;
+}
+
+.navbar .nav-link {
+    color: var(--verde-oscuro);
+    font-weight: 600;
+    margin-left: 12px;
+    transition: 0.3s;
+}
+
+.navbar .nav-link:hover {
+    color: var(--verde-innova);
+}
+
+/* PORTADA PRINCIPAL */
+
+.portada-innova {
+    background: linear-gradient(
+        135deg,
+        #E8F6ED,
+        #FFFFFF,
+        #E5F0FF
+    );
+
+    padding: 90px 20px;
+}
+
+/* ETIQUETA VERANO */
+
+.etiqueta-verano {
+    display: inline-block;
+    background: var(--amarillo-innova);
+    color: #222222;
+    padding: 9px 24px;
+    border-radius: 30px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+/* TITULOS */
+
+.titulo-portada {
+    color: var(--verde-oscuro);
+    font-size: clamp(30px, 5vw, 52px);
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.subtitulo-portada {
+    font-size: 24px;
+    color: #333333;
+}
+
+.descripcion-portada {
+    font-size: 18px;
+    color: #555555;
+    margin-bottom: 30px;
+}
+
+/* BOTON PRINCIPAL */
+
+.btn-innova {
+    background: var(--verde-innova);
+    color: white;
+    font-weight: bold;
+    padding: 14px 30px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.btn-innova:hover {
+    background: var(--verde-oscuro);
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* MODALIDAD */
+
+.modalidad {
+    color: #333333;
+    line-height: 1.8;
+}
+
+/* SECCIONES */
+
+.seccion-innova {
+    padding: 65px 20px;
+}
+
+.seccion-innova h2 {
+    color: var(--verde-oscuro);
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+/* ADAPTACION PARA CELULARES */
+
+@media (max-width: 768px) {
+
+    .portada-innova {
+        padding: 60px 15px;
+    }
+
+    .subtitulo-portada {
+        font-size: 19px;
+    }
+
+    .logo-navbar {
+        width: 95px;
+        height: 70px;
+    }
+
+}
+
+/* ==================================
+   OFERTA ACADEMICA INNOVA
+================================== */
+
+.oferta-academica {
+    padding: 75px 15px;
+    background: #f4f8f5;
+}
+
+.titulo-seccion {
+    color: var(--verde-oscuro);
+    font-size: 35px;
+    font-weight: 800;
+    margin-top: 15px;
+}
+
+.tarjeta-academica {
+    border: none;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.tarjeta-academica .card-body {
+    background: #ffffff;
+}
+
+.form-label {
+    color: var(--verde-oscuro);
+    font-size: 17px;
+}
+
+.form-select {
+    border: 1px solid #cbded2;
+    border-radius: 9px;
+    padding: 12px;
+}
+
+.form-select:focus {
+    border-color: var(--verde-innova);
+    box-shadow: 0 0 0 0.2rem rgba(22,139,81,0.15);
+}
+
+.mensaje-inicial {
+    background: #eaf5ee;
+    border-radius: 12px;
+    color: #315d45;
+}
+
+.resultado-cursos {
+    background: #f5faf6;
+    padding: 22px;
+    border-radius: 14px;
+}
+
+.resultado-cursos h4 {
+    color: var(--verde-oscuro);
+    font-weight: bold;
+}
+
+.curso-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    border: 1px solid #dcebe1;
+    border-radius: 10px;
+    padding: 14px;
+    height: 100%;
+    font-weight: 600;
+    color: #344b3b;
+    transition: 0.3s;
+}
+
+.curso-item:hover {
+    border-color: var(--verde-innova);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.icono-curso {
+    color: white;
+    background: var(--verde-innova);
+    border-radius: 50%;
+    width: 27px;
+    height: 27px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+
+    .titulo-seccion {
+        font-size: 27px;
+    }
+
+    .oferta-academica {
+        padding: 50px 12px;
+    }
+
+}
