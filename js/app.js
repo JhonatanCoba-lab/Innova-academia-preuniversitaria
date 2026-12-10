@@ -1,855 +1,383 @@
-
 // ==================================================
 // INNOVA ACADEMIA PREUNIVERSITARIA
-// SISTEMA DE OFERTA ACADÉMICA Y MATRÍCULAS
+// Oferta académica, precios, matrículas y WhatsApp
 // ==================================================
 
-
-// 1. BASE DE DATOS ACADÉMICA
+"use strict";
 
 const ofertaAcademica = {
-
     primaria: {
         grados: ["4.º grado", "5.º grado", "6.º grado"],
         areas: {
-            "Matemática": [
-                "Aritmética",
-                "Álgebra",
-                "Geometría",
-                "Trigonometría",
-                "Razonamiento Matemático"
-            ],
-            "Comunicación": [
-                "Razonamiento Verbal",
-                "Lenguaje",
-                "Literatura"
-            ],
-            "Ciencia y Tecnología": [
-                "Química",
-                "Biología"
-            ]
+            "Matemática": ["Aritmética", "Álgebra", "Geometría", "Trigonometría", "Razonamiento Matemático"],
+            "Comunicación": ["Razonamiento Verbal", "Lenguaje", "Literatura"],
+            "Ciencia y Tecnología": ["Química", "Biología"]
         }
     },
-
     secundaria: {
-        grados: [
-            "1.º grado",
-            "2.º grado",
-            "3.º grado",
-            "4.º grado",
-            "5.º grado"
-        ],
+        grados: ["1.º grado", "2.º grado", "3.º grado", "4.º grado", "5.º grado"],
         areas: {
-            "Matemática": [
-                "Aritmética",
-                "Álgebra",
-                "Geometría",
-                "Trigonometría",
-                "Razonamiento Matemático"
-            ],
-            "Comunicación": [
-                "Razonamiento Verbal",
-                "Lenguaje",
-                "Literatura"
-            ],
-            "Ciencia y Tecnología": [
-                "Química",
-                "Física"
-            ]
+            "Matemática": ["Aritmética", "Álgebra", "Geometría", "Trigonometría", "Razonamiento Matemático"],
+            "Comunicación": ["Razonamiento Verbal", "Lenguaje", "Literatura"],
+            "Ciencia y Tecnología": ["Química", "Física"]
         }
     },
-
     preuniversitario: {
         grados: [],
         areas: {
-            "Matemática": [
-                "Aritmética",
-                "Álgebra",
-                "Geometría",
-                "Trigonometría",
-                "Razonamiento Matemático",
-                "Razonamiento Lógico"
-            ],
-            "Ciencias": [
-                "Física",
-                "Química",
-                "Biología",
-                "Ecología"
-            ],
-            "Comunicación": [
-                "Lenguaje",
-                "Razonamiento Verbal",
-                "Literatura"
-            ],
-            "Humanidades": [
-                "Historia",
-                "Geografía",
-                "Economía"
-            ]
+            "Matemática": ["Aritmética", "Álgebra", "Geometría", "Trigonometría", "Razonamiento Matemático", "Razonamiento Lógico"],
+            "Ciencias": ["Física", "Química", "Biología", "Ecología"],
+            "Comunicación": ["Lenguaje", "Razonamiento Verbal", "Literatura"],
+            "Humanidades": ["Historia", "Geografía", "Economía"]
         }
     }
-
 };
-
-
-// 2. PRECIOS DE INNOVA
 
 const preciosAcademicos = {
-    primaria: {
-        matricula: 50,
-        ciclo: 300
-    },
-    secundaria: {
-        matricula: 80,
-        ciclo: 500
-    },
-    preuniversitario: {
-        matricula: 100,
-        ciclo: 800
-    }
+    primaria: { matricula: 50, ciclo: 300 },
+    secundaria: { matricula: 80, ciclo: 500 },
+    preuniversitario: { matricula: 100, ciclo: 800 }
 };
 
+const NOMBRE_NIVEL = {
+    primaria: "Primaria",
+    secundaria: "Secundaria",
+    preuniversitario: "Preuniversitario"
+};
 
-// 3. INICIAR TODO EL SISTEMA
+const WHATSAPP_INNOVA = "51960830472";
+
+document.addEventListener("DOMContentLoaded", iniciarINNOVA);
 
 function iniciarINNOVA() {
-
+    iniciarNavegacion();
     iniciarOfertaAcademica();
     iniciarMatriculas();
-    iniciarEnvioMatricula();
     iniciarBotonMatricularme();
-
+    iniciarMediosPago();
+    iniciarComprobante();
+    iniciarEnvioMatricula();
 }
 
+// Navegación de anclas y cierre del menú en celulares.
+function iniciarNavegacion() {
+    document.querySelectorAll('.navbar a[href^="#"], a.btn[href^="#"]').forEach(enlace => {
+        enlace.addEventListener("click", evento => {
+            const destinoId = enlace.getAttribute("href");
+            const destino = document.querySelector(destinoId);
+            if (!destino) return;
 
-// 4. OFERTA ACADÉMICA
+            evento.preventDefault();
+            destino.scrollIntoView({ behavior: "smooth", block: "start" });
+            history.replaceState(null, "", destinoId);
 
+            const menu = document.getElementById("menuINNOVA");
+            if (menu && menu.classList.contains("show") && window.bootstrap) {
+                bootstrap.Collapse.getOrCreateInstance(menu).hide();
+            }
+        });
+    });
+}
+
+// Oferta académica.
 function iniciarOfertaAcademica() {
-
     const nivelSelect = document.getElementById("nivelSelect");
     const gradoSelect = document.getElementById("gradoSelect");
+    const modalidadPago = document.getElementById("modalidadPagoCiclo");
 
-    if (!nivelSelect || !gradoSelect) {
-        return;
+    if (nivelSelect) {
+        nivelSelect.addEventListener("change", actualizarOferta);
+        actualizarOferta();
     }
 
-    // Cuando cambia el nivel académico
-
-    nivelSelect.addEventListener("change", actualizarOferta);
-
-    // Cuando cambia el grado
-
-    gradoSelect.addEventListener("change", function () {
-
-        const nivel = nivelSelect.value;
-
-        if (
-            nivel &&
-            nivel !== "preuniversitario" &&
-            this.value
-        ) {
-            mostrarCursos(nivel);
-        } else {
-
-            const cursosContainer =
-                document.getElementById("cursosContainer");
-
-            if (cursosContainer) {
-                cursosContainer.innerHTML = `
-                    <div class="mensaje-inicial text-center p-4">
-                        <p>
-                            Selecciona tu grado para visualizar los cursos.
-                        </p>
-                    </div>
-                `;
+    if (gradoSelect) {
+        gradoSelect.addEventListener("change", () => {
+            if (nivelSelect && nivelSelect.value && nivelSelect.value !== "preuniversitario" && gradoSelect.value) {
+                mostrarCursos(nivelSelect.value);
+            } else if (nivelSelect && nivelSelect.value === "preuniversitario") {
+                mostrarCursos("preuniversitario");
             }
-        }
-    });
-
-    // Inicializar selector de pago
-
-    const modalidadPagoCiclo =
-        document.getElementById("modalidadPagoCiclo");
-
-    if (modalidadPagoCiclo) {
-        modalidadPagoCiclo.addEventListener(
-            "change",
-            calcularTotalPago
-        );
+        });
     }
 
-    // Estado inicial
-
-    actualizarOferta();
-
+    if (modalidadPago) {
+        modalidadPago.addEventListener("change", calcularTotalPago);
+    }
 }
 
-
-// 5. ACTUALIZAR OFERTA SEGÚN EL NIVEL
-
 function actualizarOferta() {
-
     const nivelSelect = document.getElementById("nivelSelect");
     const gradoSelect = document.getElementById("gradoSelect");
     const cursosContainer = document.getElementById("cursosContainer");
-
-    if (!nivelSelect || !gradoSelect || !cursosContainer) {
-        return;
-    }
+    if (!nivelSelect || !gradoSelect || !cursosContainer) return;
 
     const nivel = nivelSelect.value;
-
     gradoSelect.innerHTML = "";
-    cursosContainer.innerHTML = "";
 
-    // Actualizar precios
-
-    actualizarPrecios(nivel);
-
-    // Si no seleccionó nivel
-
-    if (!nivel || !ofertaAcademica[nivel]) {
-
+    if (!ofertaAcademica[nivel]) {
         gradoSelect.disabled = true;
-
-        gradoSelect.innerHTML = `
-            <option value="">
-                Primero selecciona tu nivel
-            </option>
-        `;
-
+        gradoSelect.innerHTML = '<option value="">Primero selecciona tu nivel</option>';
         cursosContainer.innerHTML = `
             <div class="mensaje-inicial text-center p-4">
                 <h5>¡Bienvenido a INNOVA!</h5>
-                <p>
-                    Selecciona tu nivel académico
-                    para conocer nuestros cursos.
-                </p>
-            </div>
-        `;
-
+                <p>Selecciona tu nivel académico para conocer nuestros cursos.</p>
+            </div>`;
+        actualizarPrecios("");
         return;
     }
-
-    // Preuniversitario no necesita grado
 
     if (nivel === "preuniversitario") {
-
         gradoSelect.disabled = true;
-
-        gradoSelect.innerHTML = `
-            <option value="">
-                No requiere seleccionar grado
-            </option>
-        `;
-
+        gradoSelect.innerHTML = '<option value="">No requiere seleccionar grado</option>';
         mostrarCursos(nivel);
-
-        return;
-    }
-
-    // Cargar grados de Primaria o Secundaria
-
-    gradoSelect.disabled = false;
-
-    gradoSelect.innerHTML = `
-        <option value="">
-            Selecciona tu grado
-        </option>
-    `;
-
-    ofertaAcademica[nivel].grados.forEach(function (grado) {
-
-        const opcion = document.createElement("option");
-
-        opcion.value = grado;
-        opcion.textContent = grado;
-
-        gradoSelect.appendChild(opcion);
-
-    });
-
-    cursosContainer.innerHTML = `
-        <div class="mensaje-inicial text-center p-4">
-            <h5>¡Muy bien!</h5>
-            <p>
-                Ahora selecciona tu grado
-                para conocer los cursos.
-            </p>
-        </div>
-    `;
-
-}
-
-
-// 6. ACTUALIZAR PRECIOS SEGÚN EL NIVEL
-
-function actualizarPrecios(nivel) {
-
-    const contenedorPrecios =
-        document.getElementById("preciosAcademicos");
-
-    const precioMatricula =
-        document.getElementById("precioMatricula");
-
-    const precioCiclo =
-        document.getElementById("precioCiclo");
-
-    if (!contenedorPrecios || !precioMatricula || !precioCiclo) {
-        return;
-    }
-
-    if (!preciosAcademicos[nivel]) {
-
-        contenedorPrecios.classList.add("d-none");
-
-        const totalMatricula =
-            document.getElementById("totalMatricula");
-
-        const detalleCuotas =
-            document.getElementById("detalleCuotas");
-
-        if (totalMatricula) totalMatricula.textContent = "S/ 0";
-        if (detalleCuotas) detalleCuotas.textContent = "";
-
-        return;
-    }
-
-    precioMatricula.textContent =
-        "S/ " + preciosAcademicos[nivel].matricula;
-
-    precioCiclo.textContent =
-        "S/ " + preciosAcademicos[nivel].ciclo;
-
-    contenedorPrecios.classList.remove("d-none");
-
-    calcularTotalPago();
-
-}
-
-
-// 7. CALCULAR TOTAL DE MATRÍCULA Y CICLO
-
-function calcularTotalPago() {
-
-    const nivelSelect = document.getElementById("nivelSelect");
-    const modalidadPagoCiclo =
-        document.getElementById("modalidadPagoCiclo");
-
-    const totalMatricula =
-        document.getElementById("totalMatricula");
-
-    const detalleCuotas =
-        document.getElementById("detalleCuotas");
-
-    if (
-        !nivelSelect ||
-        !modalidadPagoCiclo ||
-        !totalMatricula ||
-        !detalleCuotas
-    ) {
-        return;
-    }
-
-    const nivel = nivelSelect.value;
-    const modalidad = modalidadPagoCiclo.value;
-
-    if (!preciosAcademicos[nivel]) {
-        return;
-    }
-
-    const matricula = preciosAcademicos[nivel].matricula;
-    const ciclo = preciosAcademicos[nivel].ciclo;
-
-    if (modalidad === "dos") {
-
-        // Se agrega S/ 20 al costo del ciclo
-
-        const cicloConRecargo = ciclo + 20;
-        const cuota = cicloConRecargo / 2;
-        const total = matricula + cicloConRecargo;
-
-        totalMatricula.textContent = "S/ " + total;
-
-        detalleCuotas.textContent =
-            "Matrícula: S/ " + matricula +
-            ". Ciclo: 2 cuotas de S/ " + cuota +
-            " (total del ciclo: S/ " + cicloConRecargo + ").";
-
     } else {
-
-        // Un solo pago, sin recargo
-
-        const total = matricula + ciclo;
-
-        totalMatricula.textContent = "S/ " + total;
-
-        detalleCuotas.textContent =
-            "Matrícula: S/ " + matricula +
-            " + ciclo: S/ " + ciclo + ".";
-
+        gradoSelect.disabled = false;
+        gradoSelect.innerHTML = '<option value="">Selecciona tu grado</option>';
+        ofertaAcademica[nivel].grados.forEach(grado => {
+            const opcion = document.createElement("option");
+            opcion.value = grado;
+            opcion.textContent = grado;
+            gradoSelect.appendChild(opcion);
+        });
+        cursosContainer.innerHTML = `
+            <div class="mensaje-inicial text-center p-4">
+                <h5>¡Muy bien!</h5>
+                <p>Ahora selecciona tu grado para conocer los cursos.</p>
+            </div>`;
     }
 
+    actualizarPrecios(nivel);
 }
-
-
-// 8. MOSTRAR LOS CURSOS POR ÁREAS
 
 function mostrarCursos(nivel) {
-
-    const cursosContainer =
-        document.getElementById("cursosContainer");
-
-    if (!cursosContainer || !ofertaAcademica[nivel]) {
-        return;
-    }
-
-    const areas = ofertaAcademica[nivel].areas;
-
-    const nombresNiveles = {
-        primaria: "Nivel Primaria",
-        secundaria: "Nivel Secundaria",
-        preuniversitario: "Nivel Preuniversitario"
-    };
+    const cursosContainer = document.getElementById("cursosContainer");
+    if (!cursosContainer || !ofertaAcademica[nivel]) return;
 
     let contenido = `
-
         <div class="resultado-cursos">
+            <h3 class="text-center mb-2">Nivel ${NOMBRE_NIVEL[nivel]}</h3>
+            <p class="text-center text-muted mb-4">Nuestra oferta académica</p>`;
 
-            <h3 class="text-center mb-2">
-                ${nombresNiveles[nivel]}
-            </h3>
-
-            <p class="text-center text-muted mb-4">
-                Nuestra oferta académica
-            </p>
-
-    `;
-
-    Object.keys(areas).forEach(function (area) {
-
-        contenido += `
-
-            <div class="mb-4">
-
-                <h4 class="titulo-area">
-                    ${area}
-                </h4>
-
-                <div class="row g-3">
-
-        `;
-
-        areas[area].forEach(function (curso) {
-
+    Object.entries(ofertaAcademica[nivel].areas).forEach(([area, cursos]) => {
+        contenido += `<div class="mb-4"><h4 class="titulo-area">${area}</h4><div class="row g-3">`;
+        cursos.forEach(curso => {
             contenido += `
-
                 <div class="col-md-6">
-
                     <div class="curso-item">
-
                         <span class="icono-curso">✓</span>
-
                         <span>${curso}</span>
-
                     </div>
-
-                </div>
-
-            `;
-
+                </div>`;
         });
-
-        contenido += `
-
-                </div>
-
-            </div>
-
-        `;
-
+        contenido += `</div></div>`;
     });
 
-    contenido += `
-        </div>
-    `;
-
+    contenido += "</div>";
     cursosContainer.innerHTML = contenido;
-
 }
 
+// Precios y cálculo del pago: dos cuotas agregan S/ 20 al costo del ciclo.
+function actualizarPrecios(nivel) {
+    const contenedor = document.getElementById("preciosAcademicos");
+    const precioMatricula = document.getElementById("precioMatricula");
+    const precioCiclo = document.getElementById("precioCiclo");
+    if (!contenedor || !precioMatricula || !precioCiclo) return;
 
-// 9. FORMULARIO DE MATRÍCULAS
-
-function iniciarMatriculas() {
-
-    const nivelSelect =
-        document.getElementById("matriculaNivel");
-
-    const gradoSelect =
-        document.getElementById("matriculaGrado");
-
-    const contenedorGrado =
-        document.getElementById("contenedorGrado");
-
-    if (!nivelSelect || !gradoSelect || !contenedorGrado) {
+    if (!preciosAcademicos[nivel]) {
+        contenedor.classList.add("d-none");
+        const total = document.getElementById("totalMatricula");
+        const detalle = document.getElementById("detalleCuotas");
+        if (total) total.textContent = "S/ 0";
+        if (detalle) detalle.textContent = "";
         return;
     }
 
+    precioMatricula.textContent = `S/ ${preciosAcademicos[nivel].matricula}`;
+    precioCiclo.textContent = `S/ ${preciosAcademicos[nivel].ciclo}`;
+    contenedor.classList.remove("d-none");
+    calcularTotalPago();
+}
+
+function calcularTotalPago() {
+    const nivel = document.getElementById("nivelSelect")?.value;
+    const modalidad = document.getElementById("modalidadPagoCiclo")?.value || "una";
+    const totalElemento = document.getElementById("totalMatricula");
+    const detalleElemento = document.getElementById("detalleCuotas");
+    if (!totalElemento || !detalleElemento || !preciosAcademicos[nivel]) return;
+
+    const { matricula, ciclo } = preciosAcademicos[nivel];
+    if (modalidad === "dos") {
+        const cicloConRecargo = ciclo + 20;
+        const cuota = cicloConRecargo / 2;
+        totalElemento.textContent = `S/ ${matricula + cicloConRecargo}`;
+        detalleElemento.textContent = `Matrícula: S/ ${matricula}. Ciclo: 2 cuotas de S/ ${cuota} (total del ciclo: S/ ${cicloConRecargo}).`;
+    } else {
+        totalElemento.textContent = `S/ ${matricula + ciclo}`;
+        detalleElemento.textContent = `Matrícula: S/ ${matricula} + ciclo: S/ ${ciclo}.`;
+    }
+}
+
+// Selector de grado en la ficha de matrícula. También sincroniza el nivel
+// con la sección de precios para que el monto enviado corresponda al estudiante.
+function iniciarMatriculas() {
+    const nivelSelect = document.getElementById("matriculaNivel");
+    const gradoSelect = document.getElementById("matriculaGrado");
+    const contenedorGrado = document.getElementById("contenedorGrado");
+    if (!nivelSelect || !gradoSelect || !contenedorGrado) return;
+
     function actualizarGradosMatricula() {
-
         const nivel = nivelSelect.value;
-
-        gradoSelect.innerHTML = `
-            <option value="">
-                Seleccione su grado
-            </option>
-        `;
+        gradoSelect.innerHTML = '<option value="">Seleccione su grado</option>';
 
         if (nivel === "primaria" || nivel === "secundaria") {
-
             contenedorGrado.style.display = "block";
             gradoSelect.required = true;
-
-            ofertaAcademica[nivel].grados.forEach(function (grado) {
-
+            ofertaAcademica[nivel].grados.forEach(grado => {
                 const opcion = document.createElement("option");
-
                 opcion.value = grado;
                 opcion.textContent = grado;
-
                 gradoSelect.appendChild(opcion);
-
             });
-
         } else {
-
             contenedorGrado.style.display = "none";
             gradoSelect.required = false;
             gradoSelect.value = "";
-
         }
 
+        const ofertaNivel = document.getElementById("nivelSelect");
+        if (ofertaNivel && nivel && ofertaNivel.value !== nivel) {
+            ofertaNivel.value = nivel;
+            actualizarOferta();
+        }
     }
 
-    nivelSelect.addEventListener(
-        "change",
-        actualizarGradosMatricula
-    );
-
+    nivelSelect.addEventListener("change", actualizarGradosMatricula);
     actualizarGradosMatricula();
-
 }
-
-
-// 10. BOTÓN MATRICULARME
 
 function iniciarBotonMatricularme() {
-
     const boton = document.getElementById("btnMatricularme");
-
     const formulario = document.getElementById("formularioMatricula");
+    if (!boton || !formulario) return;
 
-    if (!boton || !formulario) {
-        return;
-    }
-
-    boton.addEventListener("click", function () {
-
-        formulario.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
-
+    boton.addEventListener("click", () => {
+        formulario.scrollIntoView({ behavior: "smooth", block: "start" });
     });
-
 }
 
+// Mostrar datos bancarios elegidos.
+function iniciarMediosPago() {
+    const medioPago = document.getElementById("medioPago");
+    const datosYape = document.getElementById("datosYape");
+    const datosBCP = document.getElementById("datosBCP");
+    if (!medioPago || !datosYape || !datosBCP) return;
 
-// 11. ENVÍO DE INSCRIPCIONES POR WHATSAPP
+    function actualizarMedioPago() {
+        datosYape.style.display = medioPago.value === "Yape" ? "block" : "none";
+        datosBCP.style.display = medioPago.value === "Transferencia BCP" ? "block" : "none";
+    }
+    medioPago.addEventListener("change", actualizarMedioPago);
+    actualizarMedioPago();
+}
 
+// Validación del archivo. El archivo debe adjuntarse manualmente en WhatsApp:
+// wa.me no permite transferir automáticamente archivos desde una página estática.
+function iniciarComprobante() {
+    const comprobante = document.getElementById("comprobantePago");
+    const nombreComprobante = document.getElementById("nombreComprobante");
+    if (!comprobante || !nombreComprobante) return;
+
+    comprobante.addEventListener("change", () => {
+        const archivo = comprobante.files[0];
+        nombreComprobante.textContent = "";
+        if (!archivo) return;
+
+        const tiposPermitidos = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
+        if (!tiposPermitidos.includes(archivo.type)) {
+            alert("Selecciona una imagen JPG, PNG, WEBP o un PDF.");
+            comprobante.value = "";
+            return;
+        }
+        if (archivo.size > 5 * 1024 * 1024) {
+            alert("El comprobante no debe superar los 5 MB.");
+            comprobante.value = "";
+            return;
+        }
+        nombreComprobante.textContent = `Archivo seleccionado: ${archivo.name}`;
+    });
+}
+
+// ÚNICO evento submit: evita abrir WhatsApp dos veces.
 function iniciarEnvioMatricula() {
-
-    const formulario =
-        document.getElementById("formularioMatricula");
-
-    if (!formulario) {
-        return;
-    }
-
-    formulario.addEventListener("submit", function (e) {
-
-        e.preventDefault();
-
-        const nombre =
-            document.getElementById("nombreEstudiante").value.trim();
-
-        const dni =
-            document.getElementById("dniEstudiante").value.trim();
-
-        const fecha =
-            document.getElementById("fechaNacimiento").value;
-
-        const celular =
-            document.getElementById("celularEstudiante").value.trim();
-
-        const nivel =
-            document.getElementById("matriculaNivel").value;
-
-        const grado =
-            document.getElementById("matriculaGrado").value;
-
-        const modalidad =
-            document.getElementById("modalidadMatricula").value;
-
-        const grupo =
-            document.getElementById("grupoMatricula").value;
-
-        const nombresNiveles = {
-            primaria: "Primaria",
-            secundaria: "Secundaria",
-            preuniversitario: "Preuniversitario"
-        };
-
-        const modalidadPago =
-            document.getElementById("modalidadPagoCiclo");
-
-        const formaPago = modalidadPago
-            ? modalidadPago.value
-            : "una";
-
-        const mensaje = `
-¡Hola INNOVA Academia Preuniversitaria!
-Deseo realizar una inscripción.
-
-DATOS DEL ESTUDIANTE:
-Nombre: ${nombre}
-DNI: ${dni}
-Fecha de nacimiento: ${fecha}
-Celular: ${celular}
-
-DATOS ACADÉMICOS:
-Nivel: ${nombresNiveles[nivel] || nivel}
-Grado: ${grado || "No aplica"}
-Modalidad: ${modalidad}
-Grupo: ${grupo}
-
-FORMA DE PAGO DEL CICLO:
-${formaPago === "dos" ? "Dos cuotas (con recargo de S/ 20)" : "Un solo pago"}
-
-¡Hola, INNOVA Academia Preuniversitaria!
-
-He completado mi proceso de inscripción y adjuntado mi comprobante de pago a través de la página web.
-
-Solicito confirmar la recepción del comprobante y validar mi inscripción.
-
-¡Muchas gracias!
-COMPROBANTE DE PAGO:
-
-El estudiante ha seleccionado su comprobante en la página web.
-Por favor, adjuntar la imagen o PDF en este chat de WhatsApp
-para completar la inscripción.
-
-¡Gracias!`;
-const comprobante = document.getElementById("comprobantePago");
-
-if (!comprobante || !comprobante.files.length) {
-    alert("Por favor, selecciona tu comprobante de pago.");
-    return;
-}
-        const numero = "51960830472";
-
-        const url =
-            `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
-
-        window.open(url, "_blank");
-
-    });
-
-}
-
-
-// 12. EJECUTAR CUANDO CARGUE LA PÁGINA
-
-if (document.readyState === "loading") {
-
-    document.addEventListener(
-        "DOMContentLoaded",
-        iniciarINNOVA
-    );
-
-} else {
-
-    iniciarINNOVA();
-
-}
-
-
-// ==================================================
-// FIN DEL SISTEMA INNOVA
-// ==================================================
-
-
-
-// ==========================================
-//  ENVÍO DE INSCRIPCIONES POR WHATSAPP
-// ==========================================
-
-document.addEventListener("DOMContentLoaded", function () {
-
     const formulario = document.getElementById("formularioMatricula");
+    if (!formulario) return;
 
-    if (!formulario) {
-        return;
-    }
+    formulario.addEventListener("submit", evento => {
+        evento.preventDefault();
 
-    formulario.addEventListener("submit", function (event) {
+        const obtener = id => document.getElementById(id);
+        const nombre = obtener("nombreEstudiante")?.value.trim() || "";
+        const dni = obtener("dniEstudiante")?.value.trim() || "";
+        const fecha = obtener("fechaNacimiento")?.value || "";
+        const celular = obtener("celularEstudiante")?.value.trim() || "";
+        const nivel = obtener("matriculaNivel")?.value || "";
+        const grado = obtener("matriculaGrado")?.value || "No corresponde";
+        const modalidad = obtener("modalidadMatricula")?.value || "";
+        const grupo = obtener("grupoMatricula")?.value || "";
+        const medioPago = obtener("medioPago")?.value || "";
+        const comprobante = obtener("comprobantePago");
 
-        event.preventDefault();
+        if (!nivel || !modalidad || !grupo || !medioPago) {
+            alert("Completa todos los datos académicos y selecciona un medio de pago.");
+            return;
+        }
+        if ((nivel === "primaria" || nivel === "secundaria") && !grado) {
+            alert("Selecciona el grado del estudiante.");
+            return;
+        }
+        if (!comprobante || !comprobante.files.length) {
+            alert("Adjunta tu comprobante de pago antes de continuar.");
+            return;
+        }
 
-        // DATOS DEL ESTUDIANTE
-        const nombre = document.getElementById("nombreEstudiante").value.trim();
-        const dni = document.getElementById("dniEstudiante").value.trim();
-        const fecha = document.getElementById("fechaNacimiento").value;
-        const celular = document.getElementById("celularEstudiante").value.trim();
+        const nivelPrecios = preciosAcademicos[nivel];
+        const formaPago = obtener("modalidadPagoCiclo")?.value || "una";
+        const recargo = formaPago === "dos" ? 20 : 0;
+        const total = nivelPrecios.matricula + nivelPrecios.ciclo + recargo;
+        const detalleCiclo = formaPago === "dos"
+            ? `2 cuotas de S/ ${(nivelPrecios.ciclo + 20) / 2} (incluye S/ 20 de recargo)`
+            : `Un pago de S/ ${nivelPrecios.ciclo}`;
 
-        // INFORMACIÓN ACADÉMICA
-        const nivelSelect = document.getElementById("matriculaNivel");
-        const gradoSelect = document.getElementById("matriculaGrado");
-        const modalidadSelect = document.getElementById("modalidadMatricula");
-        const grupoSelect = document.getElementById("grupoMatricula");
-
-        const nivel = nivelSelect.options[nivelSelect.selectedIndex].text;
-        const grado = gradoSelect && gradoSelect.value
-            ? gradoSelect.options[gradoSelect.selectedIndex].text
-            : "No corresponde";
-
-        const modalidad = modalidadSelect.options[modalidadSelect.selectedIndex].text;
-        const grupo = grupoSelect.options[grupoSelect.selectedIndex].text;
-// INFORMACIÓN DEL PAGO
-const medioPago = document.getElementById("medioPago").value;
-
-const montoTotal = document.getElementById("totalMatricula").textContent;
-
-const detallePago = document.getElementById("detalleCuotas").textContent;
-
-        // MENSAJE PARA WHATSAPP
         const mensaje = `
 ¡NUEVA INSCRIPCIÓN - INNOVA ACADEMIA PREUNIVERSITARIA!
 
 DATOS DEL ESTUDIANTE
-
 Nombre completo: ${nombre}
 DNI: ${dni}
 Fecha de nacimiento: ${fecha}
 Celular: ${celular}
 
 INFORMACIÓN ACADÉMICA
-
-Nivel: ${nivel}
+Nivel: ${NOMBRE_NIVEL[nivel]}
 Grado: ${grado}
 Modalidad: ${modalidad}
 Grupo de inicio: ${grupo}
 
-Solicito información sobre el proceso de matrícula.
-MEDIO DE PAGO
-
+INFORMACIÓN DEL PAGO
 Medio elegido: ${medioPago}
-Monto total: ${montoTotal}
-Detalle: ${detallePago}
-¡Gracias!
-        `;
+Matrícula: S/ ${nivelPrecios.matricula}
+Ciclo: ${detalleCiclo}
+Total: S/ ${total}
 
-        // NÚMERO DE WHATSAPP DE INNOVA
-        const numeroWhatsApp = "51960830472";
+Comprobante seleccionado: ${comprobante.files[0].name}
+Adjuntaré el comprobante en este chat para validar la inscripción.
 
-        const url = "https://wa.me/" + numeroWhatsApp +
-            "?text=" + encodeURIComponent(mensaje);
+¡Gracias!`;
 
-        // ABRIR WHATSAPP
-        window.open(url, "_blank");
-
+        const url = `https://wa.me/${WHATSAPP_INNOVA}?text=${encodeURIComponent(mensaje)}`;
+        const ventana = window.open(url, "_blank");
+        if (!ventana) {
+            alert("El navegador bloqueó la ventana. Permite las ventanas emergentes para abrir WhatsApp.");
+        }
     });
-
-});
-
-// ==========================================
-//  SELECCIÓN DEL MEDIO DE PAGO
-// ==========================================
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    const medioPago = document.getElementById("medioPago");
-    const datosYape = document.getElementById("datosYape");
-    const datosBCP = document.getElementById("datosBCP");
-
-    if (!medioPago || !datosYape || !datosBCP) {
-        return;
-    }
-
-    medioPago.addEventListener("change", function () {
-
-        datosYape.style.display = "none";
-        datosBCP.style.display = "none";
-
-        if (medioPago.value === "Yape") {
-            datosYape.style.display = "block";
-        }
-
-        if (medioPago.value === "Transferencia BCP") {
-            datosBCP.style.display = "block";
-        }
-
-    });
-
-});
-
-// ==========================================
-//  SELECCIÓN DE COMPROBANTE DE PAGO
-// ==========================================
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    const comprobante = document.getElementById("comprobantePago");
-    const nombreComprobante = document.getElementById("nombreComprobante");
-
-    if (!comprobante || !nombreComprobante) {
-        return;
-    }
-
-    comprobante.addEventListener("change", function () {
-
-        const archivo = comprobante.files[0];
-
-        if (!archivo) {
-            nombreComprobante.textContent = "";
-            return;
-        }
-
-        const tiposPermitidos = [
-            "image/jpeg",
-            "image/png",
-            "image/webp",
-            "application/pdf"
-        ];
-
-        if (!tiposPermitidos.includes(archivo.type)) {
-            alert("Selecciona una imagen JPG, PNG, WEBP o un PDF.");
-            comprobante.value = "";
-            nombreComprobante.textContent = "";
-            return;
-        }
-
-        if (archivo.size > 5 * 1024 * 1024) {
-            alert("El comprobante no debe superar los 5 MB.");
-            comprobante.value = "";
-            nombreComprobante.textContent = "";
-            return;
-        }
-
-        nombreComprobante.textContent =
-            "Archivo seleccionado: " + archivo.name;
-
-    });
-
-});
+}
