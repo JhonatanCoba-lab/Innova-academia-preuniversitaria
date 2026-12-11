@@ -413,14 +413,6 @@ document.addEventListener("DOMContentLoaded", () => {
 document.addEventListener("DOMContentLoaded", () => {
     const carruselElement = document.getElementById("carruselFlyersINNOVA");
     if (carruselElement && window.bootstrap && window.bootstrap.Carousel) {
-        const carrusel = window.bootstrap.Carousel.getOrCreateInstance(carruselElement, {
-            interval: 5000,
-            ride: "carousel",
-            pause: false,
-            wrap: true,
-            touch: true
-        });
-        carrusel.cycle();
     }
 
     // Efecto de nieve solo durante diciembre.
