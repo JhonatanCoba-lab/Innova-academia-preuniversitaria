@@ -5,10 +5,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#168B51">
+    <link rel="canonical" href="https://jhonatancoba-lab.github.io/Innova-academia-preuniversitaria/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="INNOVA Academia Preuniversitaria | Verano 2027">
+    <meta property="og:description" content="Programas de Primaria, Secundaria y Preuniversitario. Presencial en Cajamarca y virtual a nivel nacional.">
+    <meta property="og:url" content="https://jhonatancoba-lab.github.io/Innova-academia-preuniversitaria/">
+    <meta property="og:image" content="https://jhonatancoba-lab.github.io/Innova-academia-preuniversitaria/img/flyer-preuniversitario.png">
 
     <meta name="description" content="INNOVA Academia Preuniversitaria. Preparación académica para primaria, secundaria y nivel preuniversitario en Cajamarca y a nivel nacional.">
 
-    <title>INNOVA | Academia Preuniversitaria</title>
+    <title>INNOVA Academia Preuniversitaria | Verano 2027 en Cajamarca</title>
 
     <!-- BOOTSTRAP -->
     <link rel="stylesheet" href="bootstrap-5.3.9-dist/css/bootstrap.min.css">
@@ -59,6 +67,10 @@
                     </li>
 
                     <li class="nav-item">
+                        <a class="nav-link" href="#horarios">Horarios</a>
+                    </li>
+
+                    <li class="nav-item">
                         <a class="nav-link" href="#matriculas">Matrículas</a>
                     </li>
 
@@ -74,23 +86,78 @@
 
     </nav>
 
-    <!-- CARRUSEL PUBLICITARIO HORIZONTAL -->
-    <section id="publicidad" class="carrusel-innova" aria-label="Publicidad de INNOVA">
-        <div id="carruselFlyersINNOVA" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000" data-bs-pause="false" data-bs-touch="true">
+    <!-- CARRUSEL PUBLICITARIO: UN FLYER POR NIVEL -->
+    <section id="publicidad" class="carrusel-innova" aria-label="Flyers de los programas INNOVA">
+        <div id="carruselFlyersINNOVA" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000" data-bs-pause="hover" data-bs-touch="true">
             <div class="carousel-indicators">
-                <button type="button" data-bs-target="#carruselFlyersINNOVA" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Flyer 1"></button>
-                <button type="button" data-bs-target="#carruselFlyersINNOVA" data-bs-slide-to="1" aria-label="Flyer 2"></button>
+                <button type="button" data-bs-target="#carruselFlyersINNOVA" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Flyer Primaria"></button>
+                <button type="button" data-bs-target="#carruselFlyersINNOVA" data-bs-slide-to="1" aria-label="Flyer Secundaria"></button>
+                <button type="button" data-bs-target="#carruselFlyersINNOVA" data-bs-slide-to="2" aria-label="Flyer Preuniversitario"></button>
             </div>
-            <div class="carousel-inner">
-                <div class="carousel-item active">
-                    <img src="img/flyer-verano-2027-1.png" alt="Flyer INNOVA Verano 2027: cursos y niveles disponibles">
-                </div>
-                <div class="carousel-item">
-                    <img src="img/flyer-verano-2027-2.png" alt="Flyer INNOVA: modalidades y fechas de inicio">
-                </div>
-                </div>
-            <button class="carousel-control-prev" type="button" data-bs-target="#carruselFlyersINNOVA" data-bs-slide="prev" aria-label="Publicidad anterior"><span class="carousel-control-prev-icon" aria-hidden="true"></span></button>
-            <button class="carousel-control-next" type="button" data-bs-target="#carruselFlyersINNOVA" data-bs-slide="next" aria-label="Publicidad siguiente"><span class="carousel-control-next-icon" aria-hidden="true"></span></button>
+           <div class="carousel-inner">
+
+    <div class="carousel-item active">
+        <img src="img/flyer-primaria.png"
+             class="d-block w-100"
+             alt="Flyer de Primaria INNOVA Verano 2027">
+    </div>
+
+    <section id="publicidad" class="carrusel-innova">
+
+    <div id="carruselFlyersINNOVA"
+         class="carousel slide"
+         data-bs-ride="carousel"
+         data-bs-interval="5000">
+
+        <div class="carousel-inner">
+
+            <!-- FLYER PRIMARIA -->
+            <div class="carousel-item active">
+                <img src="./img/flyer-primaria.png"
+                     class="d-block w-100"
+                     alt="Publicidad de Primaria">
+            </div>
+
+            <!-- FLYER SECUNDARIA -->
+            <div class="carousel-item">
+                <img src="./img/flyer-secundaria.png"
+                     class="d-block w-100"
+                     alt="Publicidad de Secundaria">
+            </div>
+
+            <!-- FLYER PREUNIVERSITARIO -->
+            <div class="carousel-item">
+                <img src="./img/flyer-preuniversitario.png"
+                     class="d-block w-100"
+                     alt="Publicidad de Preuniversitario">
+            </div>
+
+        </div>
+
+        <!-- BOTÓN ANTERIOR -->
+        <button class="carousel-control-prev"
+                type="button"
+                data-bs-target="#carruselFlyersINNOVA"
+                data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+
+        <!-- BOTÓN SIGUIENTE -->
+        <button class="carousel-control-next"
+                type="button"
+                data-bs-target="#carruselFlyersINNOVA"
+                data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+
+    </div>
+
+</section>
+
+</div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carruselFlyersINNOVA" data-bs-slide="prev" aria-label="Flyer anterior"><span class="carousel-control-prev-icon" aria-hidden="true"></span></button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carruselFlyersINNOVA" data-bs-slide="next" aria-label="Flyer siguiente"><span class="carousel-control-next-icon" aria-hidden="true"></span></button>
         </div>
     </section>
 
@@ -373,6 +440,60 @@
 
     </section>
 
+
+    <!-- HORARIOS -->
+    <section id="horarios" class="seccion-innova seccion-horarios">
+        <div class="container">
+            <div class="encabezado-seccion text-center mb-5">
+                <span class="eyebrow-innova">ORGANIZA TU TIEMPO</span>
+                <h2 class="titulo-seccion">HORARIOS DE CLASES</h2>
+                <p class="lead">Ciclo Verano 2027 · Los horarios son los mismos para la modalidad presencial y virtual.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <article class="horario-card h-100">
+                        <span class="horario-etiqueta">4.º, 5.º y 6.º grado</span>
+                        <h3>Primaria</h3>
+                        <ul class="horario-lista">
+                            <li><strong>Lunes:</strong> 8:00 a. m. – 1:00 p. m.</li>
+                            <li><strong>Miércoles:</strong> 8:00 a. m. – 1:00 p. m.</li>
+                            <li><strong>Viernes:</strong> 8:00 a. m. – 11:00 a. m.</li>
+                            <li><strong>Sábado:</strong> Examen simulacro de 8:30 a. m. – 11:30 a. m.</li>
+                        </ul>
+                        <p class="horario-nota">Recreo de 30 minutos.</p>
+                    </article>
+                </div>
+                <div class="col-lg-4">
+                    <article class="horario-card h-100">
+                        <span class="horario-etiqueta">1.º–2.º y 3.º–4.º grado</span>
+                        <h3>Secundaria</h3>
+                        <ul class="horario-lista">
+                            <li><strong>Lunes a jueves:</strong> 7:30 a. m. – 12:30 p. m.</li>
+                            <li><strong>Viernes:</strong> 7:30 a. m. – 11:30 a. m.</li>
+                            <li><strong>Sábado:</strong> Examen simulacro de 8:30 a. m. – 11:30 a. m.</li>
+                        </ul>
+                        <p class="horario-nota">Recreo diario de 30 minutos.  5.º se incorpora al programa Preuniversitario.</p>
+                    </article>
+                </div>
+                <div class="col-lg-4">
+                    <article class="horario-card h-100">
+                        <span class="horario-etiqueta">Preparación para admisión</span>
+                        <h3>Preuniversitario</h3>
+                        <ul class="horario-lista">
+                            <li><strong>Lunes a viernes:</strong> 7:30 a. m. – 1:00 p. m.</li>
+                            <li><strong>Lun., miér. y vier.:</strong> 3:30 p. m. – 7:00 p. m.</li>
+                            <li><strong>Sábado:</strong> Examen simulacro de 8:30 a. m. – 11:30 a. m.</li>
+                        </ul>
+                        <p class="horario-nota">Recreo de 30 minutos en cada turno.</p>
+                    </article>
+                </div>
+            </div>
+            <div class="horario-aclaracion mt-4">
+                <strong>Importante:</strong> aquí se muestran los horarios generales de asistencia. La distribución de cada curso por bloque y aula se entregará en la academia.
+            </div>
+        </div>
+    </section>
 
     <!-- MATRICULAS -->
     <section id="matriculas" class="seccion-innova">
