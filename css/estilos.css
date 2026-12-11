@@ -288,3 +288,16 @@ body[data-season="summer"] .navbar::before { background: linear-gradient(90deg,#
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* Sección de horarios por nivel */
+.seccion-horarios { background: linear-gradient(135deg, #f5faf6 0%, #eef4ff 100%); }
+.horario-card { padding: 26px 23px; background: #fff; border: 1px solid var(--borde); border-top: 5px solid var(--verde-innova); border-radius: 17px; box-shadow: var(--sombra-suave); }
+.horario-card h3 { margin: 12px 0 17px; color: var(--verde-oscuro); font-size: 1.45rem; font-weight: 850; }
+.horario-etiqueta { display: inline-block; padding: 6px 11px; color: #174b31; background: #eaf6ee; border-radius: 20px; font-size: .82rem; font-weight: 750; }
+.horario-lista { margin: 0; padding-left: 19px; }
+.horario-lista li { margin: 0 0 11px; }
+.horario-nota { margin: 18px 0 0; padding-top: 14px; color: var(--texto-suave); border-top: 1px solid var(--borde); font-size: .91rem; }
+.horario-aclaracion { padding: 15px 18px; color: #315d45; background: #eaf5ee; border: 1px solid var(--borde); border-radius: 12px; }
+.curso-horas { display: block; margin-top: 4px; color: var(--verde-innova); font-size: .78rem; font-weight: 800; }
+.curso-item > span:last-child { display: block; }
+@media (max-width: 575.98px) { .horario-card { padding: 22px 18px; } }
