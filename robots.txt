@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jhonatancoba-lab.github.io/Innova-academia-preuniversitaria/sitemap.xml
