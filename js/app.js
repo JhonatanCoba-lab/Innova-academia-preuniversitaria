@@ -10,12 +10,12 @@ const ofertaAcademica = {
         grados: ["4.º grado", "5.º grado", "6.º grado"],
         areas: {
             "Matemática": ["Aritmética", "Álgebra", "Geometría", "Trigonometría", "Razonamiento Matemático"],
-            "Comunicación": ["Razonamiento Verbal", "Lenguaje", "Literatura"],
-            "Ciencia y Tecnología": ["Química", "Biología"]
+            "Comunicación": ["Razonamiento Verbal", "Lenguaje"],
+            "Ciencia y Tecnología": ["Química"]
         }
     },
     secundaria: {
-        grados: ["1.º grado", "2.º grado", "3.º grado", "4.º grado", "5.º grado"],
+        grados: ["1.º grado", "2.º grado", "3.º grado", "4.º grado"],
         areas: {
             "Matemática": ["Aritmética", "Álgebra", "Geometría", "Trigonometría", "Razonamiento Matemático"],
             "Comunicación": ["Razonamiento Verbal", "Lenguaje", "Literatura"],
@@ -139,11 +139,9 @@ function actualizarOferta() {
             opcion.textContent = grado;
             gradoSelect.appendChild(opcion);
         });
-        cursosContainer.innerHTML = `
-            <div class="mensaje-inicial text-center p-4">
-                <h5>¡Muy bien!</h5>
-                <p>Ahora selecciona tu grado para conocer los cursos.</p>
-            </div>`;
+        // Los cursos se muestran apenas se selecciona el nivel.
+        // El grado queda disponible para identificar el grupo del estudiante.
+        mostrarCursos(nivel);
     }
 
     actualizarPrecios(nivel);
@@ -161,11 +159,14 @@ function mostrarCursos(nivel) {
     Object.entries(ofertaAcademica[nivel].areas).forEach(([area, cursos]) => {
         contenido += `<div class="mb-4"><h4 class="titulo-area">${area}</h4><div class="row g-3">`;
         cursos.forEach(curso => {
+            const prioritario = nivel === "preuniversitario" && [
+                "Álgebra", "Física", "Geometría", "Razonamiento Matemático", "Razonamiento Verbal"
+            ].includes(curso);
             contenido += `
                 <div class="col-md-6">
                     <div class="curso-item">
                         <span class="icono-curso">✓</span>
-                        <span>${curso}</span>
+                        <span>${curso}${prioritario ? '<small class="curso-horas">4 horas pedagógicas / semana</small>' : ''}</span>
                     </div>
                 </div>`;
         });
@@ -409,29 +410,25 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-// Inicio explícito del carrusel: asegura reproducción automática cada 5 segundos.
+// Efecto de nieve solo durante diciembre.
 document.addEventListener("DOMContentLoaded", () => {
-    const carruselElement = document.getElementById("carruselFlyersINNOVA");
-    if (carruselElement && window.bootstrap && window.bootstrap.Carousel) {
-    }
+    if (document.body.dataset.season !== "christmas" || document.getElementById("innova-nieve")) return;
 
-    // Efecto de nieve solo durante diciembre.
-    if (document.body.dataset.season === "christmas" && !document.getElementById("innova-nieve")) {
-        const capaNieve = document.createElement("div");
-        capaNieve.id = "innova-nieve";
-        capaNieve.setAttribute("aria-hidden", "true");
-        const cantidadCopos = window.matchMedia("(max-width: 600px)").matches ? 24 : 48;
-        for (let i = 0; i < cantidadCopos; i++) {
-            const copo = document.createElement("span");
-            copo.className = "copo";
-            copo.textContent = i % 3 === 0 ? "❄" : "❅";
-            copo.style.left = `${(i * 37) % 100}%`;
-            copo.style.fontSize = `${10 + (i % 5) * 3}px`;
-            copo.style.animationDuration = `${8 + (i % 9)}s`;
-            copo.style.animationDelay = `-${(i % 14)}s`;
-            copo.style.opacity = `${0.45 + (i % 5) * 0.1}`;
-            capaNieve.appendChild(copo);
-        }
-        document.body.appendChild(capaNieve);
+    const capaNieve = document.createElement("div");
+    capaNieve.id = "innova-nieve";
+    capaNieve.setAttribute("aria-hidden", "true");
+    const cantidadCopos = window.matchMedia("(max-width: 600px)").matches ? 24 : 48;
+
+    for (let i = 0; i < cantidadCopos; i++) {
+        const copo = document.createElement("span");
+        copo.className = "copo";
+        copo.textContent = i % 3 === 0 ? "❄" : "❅";
+        copo.style.left = `${(i * 37) % 100}%`;
+        copo.style.fontSize = `${10 + (i % 5) * 3}px`;
+        copo.style.animationDuration = `${8 + (i % 9)}s`;
+        copo.style.animationDelay = `-${(i % 14)}s`;
+        copo.style.opacity = `${0.45 + (i % 5) * 0.1}`;
+        capaNieve.appendChild(copo);
     }
+    document.body.appendChild(capaNieve);
 });
